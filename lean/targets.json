@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-181354-D5E5-DDMOGFiveOrMoreCyclesFourAttachmentVerticesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Question 1.10, fix the number of attachment vertices at $s=4$. For every integer $p\\ge 5$, call a length $L\\ge 3$ feasible if $p$ vertex-disjoint directed $L$-cycles can be attached as an ornament to some finite oriented base with a specified difference distance magic (DDM) labeling under the assumptions below. Prove that the least feasible length is $4$ if $p=5$ or $p\\equiv 2\\pmod{4}$, and $3$ in every other case. For each $p$, show that the stated length is attained on a labeled base and that every feasible length on any labeled base is at least that value.",
+          "title": "Minimum common length of five or more directed cycles with exactly four attachment vertices",
+          "value": "The classification determines exactly when the common length can be as small as three with four attachment vertices. It identifies a parity obstruction for $p\\equiv 2\\pmod{4}$ and the additional exceptional count $p=5$."
+        },
+        "zh": {
+          "statement": "将问题 1.10 的连接点数固定为 $s=4$。对每个整数 $p\\ge 5$，若存在一个带指定差分距离幻标号的有限定向基图，使 $p$ 个顶点互不相交的有向 $L$ 圈按下述规则接成饰图，则称 $L\\ge 3$ 可行。证明当 $p=5$ 或 $p\\equiv 2\\pmod{4}$ 时最小可行圈长为 $4$，其余情形为 $3$。对每个 $p$，证明该圈长在某个带标号基图上可达，并证明任意带标号基图上的所有可行圈长均至少为该值。",
+          "title": "五个或更多有向圈恰有四个连接点时的最小公共圈长",
+          "value": "该分类精确刻画恰有四个连接点时公共圈长何时可短至三，并揭示 $p\\equiv 2\\pmod{4}$ 时的奇偶性障碍以及额外的例外 $p=5$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p ≥ 5 and s = 4, with §1.1 Definitions 1.1–1.5, equation (1) and Theorem 1.7.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.10 and gave the minimum for four cycles at four attachment vertices in Corollary 2.9. The TrureTuring contributors proved the classification for every p ≥ 5 at four attachment vertices in fourNode_minimum_lengths_ge_five, at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+        "revision": "6360ae5d5afaea02fdb2a9f2174e07596dd38af9",
+        "sha256": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69"
+      },
+      "state": "preparing",
+      "target_digest": "9b872b45251ed3701ed3e678fb68911be67fd659e2dfd44bdb17c94fd1521216"
+    }
+  }
 }
