@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base is an orientation of a finite simple graph of order $n$",
+      "id": "labeled-oriented-base",
+      "lean_fragment": "Std.Asymm G.Adj ∧ IsDDMLabeling G g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $p$ consistently directed cycles are disjoint from the base",
+      "id": "disjoint-directed-cycles",
+      "lean_fragment": "⟨fun x y => y = (x.1, x.2 + 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "together carry one bijective labeling $h$ onto $\\{n+1,\\ldots,n+pL\\}$",
+      "id": "consecutive-ornament-labeling",
+      "lean_fragment": "Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the weighted sum at shift zero",
+      "id": "unshifted-weighted-sum",
+      "lean_fragment": "| .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly four distinct base vertices must be incident to the added arcs",
+      "id": "four-distinct-attachment-vertices",
+      "lean_fragment": "IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least feasible length is $4$ if $p=5$ or $p\\equiv 2\\pmod{4}$, and $3$ in every other case.",
+      "id": "least-length-classification",
+      "lean_fragment": "∀ p : ℕ, 5 ≤ p →\n    IsLeast (FourNodeCycleFamilies.feasibleLengths p) (if p = 5 ∨ p % 4 = 2 then 4 else 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6360ae5d5afaea02fdb2a9f2174e07596dd38af9",
+  "reading": {
+    "en": {
+      "contribution": "The least common length is four at p=5 and at counts congruent to two modulo four, and three at every other count in scope. Attainment uses a labeled DDM base and the lower bound holds over every feasible labeled base.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.10 in arXiv:2611.10196v1. TrureTuring proved this instance at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+      "motivation": "Question 1.10 asks for the least common directed cycle length for a prescribed cycle count and attachment count. This instance fixes four attachment vertices and considers every cycle count of at least five.",
+      "statement": "In Question 1.10, fix the number of attachment vertices at $s=4$. For every integer $p\\ge 5$, call a length $L\\ge 3$ feasible if $p$ vertex-disjoint directed $L$-cycles can be attached as an ornament to some finite oriented base with a specified difference distance magic (DDM) labeling under the assumptions below. Prove that the least feasible length is $4$ if $p=5$ or $p\\equiv 2\\pmod{4}$, and $3$ in every other case. For each $p$, show that the stated length is attained on a labeled base and that every feasible length on any labeled base is at least that value.",
+      "title": "Minimum common length of five or more directed cycles with exactly four attachment vertices"
+    },
+    "zh": {
+      "contribution": "圈数为五或除以四余二时，最小公共圈长为四，其余情形为三。每种最小值均可在某个带差分距离幻标号的基图上达到，下界适用于任意可行的带标号基图。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。该子问由 TrureTuring 在固定提交 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea 证明。",
+      "motivation": "问题 1.10 固定有向圈数和连接点数，求最小公共圈长。本条取恰四个连接点，覆盖至少五个有向圈的所有情形。",
+      "statement": "将问题 1.10 的连接点数固定为 $s=4$。对每个整数 $p\\ge 5$，若存在一个带指定差分距离幻标号的有限定向基图，使 $p$ 个顶点互不相交的有向 $L$ 圈按下述规则接成饰图，则称 $L\\ge 3$ 可行。证明当 $p=5$ 或 $p\\equiv 2\\pmod{4}$ 时最小可行圈长为 $4$，其余情形为 $3$。对每个 $p$，证明该圈长在某个带标号基图上可达，并证明任意带标号基图上的所有可行圈长均至少为该值。",
+      "title": "五个或更多有向圈恰有四个连接点时的最小公共圈长"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181354-D5E5-DDMOGFiveOrMoreCyclesFourAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "The length starts at three and a feasible base has at least four vertices. The exceptional cycle count five and the residue-two family each exclude length three.",
+    "correspondence": {
+      "conclusion": "For every p in scope, attain the asserted minimum and bound all feasible lengths from below.",
+      "correspondence": "The feasible set formalizes the disjoint directed cycles and the unshifted weighted sum with exactly four attachment vertices. IsLeast expresses both requirements of a minimum.",
+      "definitions": "Definitions 1.1–1.2, 1.4–1.5 and equation (1) give the weight, the consecutive label intervals, the weighted sum at shift zero, and the required attachment count.",
+      "hypotheses": "The cycle count p is at least five and the common cycle length L is at least three. The finite oriented DDM base comes with its specified labeling.",
+      "reviewer": "site-review-pdwhmNnIo8ffwkAFmmIqdC5o2azIcZ3VTaZUIf1ebTg",
+      "scope": "Exact classification of the slice p ≥ 5 and s = 4. The minimum ranges over all finite labeled oriented DDM bases.",
+      "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10."
+    },
+    "dependencies": "arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.4–1.5, equation (1), Theorem 1.7 and Question 1.10. The proof calls the pinned TrureTuring classification.",
+    "domains": "Natural cycle counts, cycle lengths and base orders. The base vertex type is finite with asymmetric adjacency. Labels and weights take integer values.",
+    "nonvacuity": "The upstream graph construction attains the length on an edgeless base of order four or seven for every cycle count in scope.",
+    "preparer": "site-publication-6360ae5d5afaea02fdb2a9f2174e07596dd38af9",
+    "reviewer": "site-review-pdwhmNnIo8ffwkAFmmIqdC5o2azIcZ3VTaZUIf1ebTg",
+    "source_sha256": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69",
+    "target_digest": "9b872b45251ed3701ed3e678fb68911be67fd659e2dfd44bdb17c94fd1521216"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2 Question 1.10 at p ≥ 5 and s = 4, with §1.1 Definitions 1.1–1.5, equation (1) and Theorem 1.7.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.10 and gave the minimum for four cycles at four attachment vertices in Corollary 2.9. The TrureTuring contributors proved the classification for every p ≥ 5 at four attachment vertices in fourNode_minimum_lengths_ge_five, at commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea.",
+    "revision": "6360ae5d5afaea02fdb2a9f2174e07596dd38af9",
+    "sha256": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69"
+  },
+  "source_digest": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69",
+  "sources": {
+    "README.md": {
+      "sha256": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Tactic\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Vertex weight is the incoming label sum minus the outgoing label sum. -/\nnoncomputable def FourNodeCycleFamilies.weight {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) (x : V) : ℤ :=\n  (∑ y, if y ∈ {y | D.Adj y x} then f y else 0) -\n    (∑ y, if y ∈ {y | D.Adj x y} then f y else 0)\n\n/-- A consecutive bijection with one common weight. On an oriented graph the\ncommon DDM weight is zero, as recorded after Definition 1.2. -/\ndef FourNodeCycleFamilies.IsDDMLabeling {V : Type} [Fintype V]\n    (D : Digraph V) (f : V → ℤ) : Prop :=\n  Set.BijOn f Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v, weight D f v = (k : ℤ)\n\n/-- The first coordinate identifies one of the p cycles. -/\nabbrev FourNodeCycleFamilies.Positions (p L : ℕ) := Fin p × Fin L\n\n/-- Each arc points to the cyclic successor within the same component. -/\ndef FourNodeCycleFamilies.cycles (p L : ℕ) [NeZero L] : Digraph (Positions p L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- Definition 1.4 at shift zero. Positive ornament weights send arcs to\nthe corresponding base vertex and negative weights receive arcs from it. -/\nnoncomputable def FourNodeCycleFamilies.weightedJoin {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v\n\nopen Classical in\n/-- Definition 1.5 with exactly four distinct base vertices incident to\ncross arcs. The combined labeling preserves both given label functions. -/\ndef FourNodeCycleFamilies.Attaches {V W : Type} [Fintype V] [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, weight H h x = 0 ∨ ∃ v, |weight H h x| = g v) ∧\n  let joined := weightedJoin G g H h\n  Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = 4\n\n/-- A common length is feasible if the cycles attach to some finite oriented\nDDM base with its specified labeling. -/\ndef FourNodeCycleFamilies.feasibleLengths (p : ℕ) : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (V : Type) (_ : Fintype V) (G : Digraph V) (g : V → ℤ)\n      (h : Positions p L → ℤ),\n      Std.Asymm G.Adj ∧ IsDDMLabeling G g ∧ Attaches G g (cycles p L) h}\n\n/-- The displayed length is attained and is a lower bound for every feasible\nlength at the same cycle count. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, 5 ≤ p →\n    IsLeast (FourNodeCycleFamilies.feasibleLengths p) (if p = 5 ∨ p % 4 = 2 then 4 else 3)\n",
+    "state": "preparing",
+    "target_digest": "9b872b45251ed3701ed3e678fb68911be67fd659e2dfd44bdb17c94fd1521216"
+  },
+  "target_id": "proposition"
+}
