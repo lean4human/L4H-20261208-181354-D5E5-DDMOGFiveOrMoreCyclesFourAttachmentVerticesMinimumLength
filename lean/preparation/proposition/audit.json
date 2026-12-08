@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive labels and cancellation of the label-weighted weight sum imply zero common weight on nonempty DDM bases. The empty base allows common weight zero and cannot have four attachment vertices.",
+      "clause": "labeled-oriented-base",
+      "conclusion": "All attainment witnesses must come from the feasible set. Its least element bounds feasibility across all such labeled bases.",
+      "definitions": "Asymmetric adjacency gives a simple orientation. IsDDMLabeling requires a bijection onto the interval 1 through n and one common incoming-minus-outgoing weight.",
+      "dependencies": "Mathlib Digraph, finite sums, asymmetry, and integer intervals.",
+      "hypotheses": "The base is DDM with the specified labeling g. Edgeless bases are allowed.",
+      "nonvacuity": "The pinned construction uses edgeless bases of order four or seven with their consecutive labels.",
+      "quantifiers": "Each feasible length has a witness consisting of some finite base, an orientation, and a specified labeling.",
+      "scope_and_credit": "Definitions 1.1–1.2 and the following paragraph in the Aceska–Lort–Ripperger–Wilcher preprint. Definition 1.2 credits Altman et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length at least three the predecessor and successor are distinct. Their labels differ under a bijection, so the internal weight at every cycle vertex is nonzero.",
+      "clause": "disjoint-directed-cycles",
+      "conclusion": "Each cycle has exactly one predecessor and one successor at every vertex.",
+      "definitions": "Fin p × Fin L models p disjoint directed cycles, with cyclic successor adjacency. The disjoint sum separates base and ornament vertices.",
+      "dependencies": "Finite types and modular successor on Fin L.",
+      "hypotheses": "The length is at least three and p is at least five.",
+      "nonvacuity": "The upstream proof builds rows of triangles or quadrilaterals for every p in scope.",
+      "quantifiers": "The first coordinate runs over exactly p components and each has all L cyclic positions.",
+      "scope_and_credit": "Section 1.2, Question 1.10 at p ≥ 5, and the consistently directed cycles in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least cycle label is n+1 and no cycle label coincides with a base label.",
+      "clause": "consecutive-ornament-labeling",
+      "conclusion": "The joined labeling Sum.elim g h uses both specified label functions and preserves the separation of the two intervals.",
+      "definitions": "The interval is n+1 through n+|W|. For Fin p × Fin L the number |W| is pL.",
+      "dependencies": "Mathlib Set.BijOn, integer intervals and the cardinality of a product of finite types.",
+      "hypotheses": "The base already uses the labels 1 through n bijectively.",
+      "nonvacuity": "The fixed Lean construction places a permutation of the offsets 1 through pL onto the cycle positions.",
+      "quantifiers": "One labeling h is chosen for the entire disjoint union of cycles.",
+      "scope_and_credit": "Definition 1.5 and equation (1). The definition credits Aceska, Lort and Ripperger in reference [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero internal weight would introduce no cross arc because g is positive. A magnitude exceeding n gives no feasible weighted sum.",
+      "clause": "unshifted-weighted-sum",
+      "conclusion": "The original arcs are retained and the cross arc cancels the internal weight at its cycle endpoint.",
+      "definitions": "The internal weight is predecessor label minus successor label. Positive weight sends a cross arc to the matching base vertex, and negative weight receives one.",
+      "dependencies": "The graph join and the independently checked correspondence with the pinned weighted-sum definition.",
+      "hypotheses": "The shift is zero. Attaches requires an actual base label for every nonzero magnitude.",
+      "nonvacuity": "The verified attaining constructions use exactly the magnitudes 1 through 4.",
+      "quantifiers": "Every cycle vertex with nonzero internal weight must have a matching base label for its absolute weight.",
+      "scope_and_credit": "Definition 1.4 credits reference [1]. Definition 1.5 uses the unshifted sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality constraint rules out base orders below four. The particular attachment labels can vary with the witness.",
+      "clause": "four-distinct-attachment-vertices",
+      "conclusion": "Each used magnitude corresponds to exactly one base vertex. Zero combined weights at these vertices give equality of the actual cycle-label sums at the two signs.",
+      "definitions": "The incidence filter counts exactly four sites. Attaches also asks that the joined graph be asymmetric and the combined labeling be DDM.",
+      "dependencies": "Definition 1.5 and the signed weight classes used in Theorem 1.7.",
+      "hypotheses": "The weighted sum retains the given labeling on each side and both internal adjacency relations.",
+      "nonvacuity": "The attaining rows have four realized magnitudes and satisfy the balance equations.",
+      "quantifiers": "Count the distinct base vertices incident to any cross arc, regardless of its direction.",
+      "scope_and_credit": "Question 1.10 at s = 4. The frozen target imposes the joined DDM condition directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five triangles are excluded by a kernel-checked finite enumeration for all base orders. For p congruent to two modulo four the sum of the 3p consecutive labels is odd, whereas signed balance at every attachment requires an even sum.",
+      "clause": "least-length-classification",
+      "conclusion": "The minimum is four for p=5 or p congruent to two modulo four, and three elsewhere.",
+      "definitions": "IsLeast combines membership with the universal lower bound in the same feasible set.",
+      "dependencies": "The fixed TrureTuring theorem fourNode_minimum_lengths_ge_five. The independently elaborated equality of feasible sets is definitional for arbitrary p.",
+      "hypotheses": "Each feasible length is at least three.",
+      "nonvacuity": "Quadrilaterals attain length four in the exceptional cases. The other cases use triangle seeds at p=7,8,9 extended by blocks of four triangles. Lean also checks the minima at p=5,6,7,8,9 individually.",
+      "quantifiers": "For every p ≥ 5, attain the displayed length over some labeled base and bound every feasible length over all labeled bases.",
+      "scope_and_credit": "Question 1.10, restricted to p ≥ 5 and s = 4. Corollary 2.9 of the preprint gives the separate p=4 case. The displayed classification is credited to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "716894ecca2c3e8db69345a5a802e58bab428ee8f255612f64c1f3a89bbe35cf",
+  "repository": "lean4human/L4H-20261208-181354-D5E5-DDMOGFiveOrMoreCyclesFourAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-pdwhmNnIo8ffwkAFmmIqdC5o2azIcZ3VTaZUIf1ebTg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The developing preprint asks for the least common length for given positive p and s. The frozen manuscript restricts that question to p ≥ 5 and s = 4. The definitions require disjoint cycles, consecutive labels above the base labels, the unshifted weighted sum with the original labelings intact, and exactly four distinct base vertices incident to cross arcs. The Lean proposition asks for an attained minimum and a lower bound across all feasible labeled bases. The preprint treats p=4 and s=4 in Corollary 2.9, with other nearby parameters in Section 2. The separately credited fixed TrureTuring declaration gives the full classification for the stated slice.",
+  "source_digest": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69",
+  "target_id": "proposition"
+}

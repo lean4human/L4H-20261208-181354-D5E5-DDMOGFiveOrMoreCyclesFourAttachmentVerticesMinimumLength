@@ -24,6 +24,30 @@
           "value": "该分类精确刻画恰有四个连接点时公共圈长何时可短至三，并揭示 $p\\equiv 2\\pmod{4}$ 时的奇偶性障碍以及额外的例外 $p=5$。"
         }
       },
+      "review": {
+        "boundary_cases": "The length starts at three and a feasible base has at least four vertices. The exceptional cycle count five and the residue-two family each exclude length three.",
+        "correspondence": {
+          "conclusion": "For every p in scope, attain the asserted minimum and bound all feasible lengths from below.",
+          "correspondence": "The feasible set formalizes the disjoint directed cycles and the unshifted weighted sum with exactly four attachment vertices. IsLeast expresses both requirements of a minimum.",
+          "definitions": "Definitions 1.1–1.2, 1.4–1.5 and equation (1) give the weight, the consecutive label intervals, the weighted sum at shift zero, and the required attachment count.",
+          "hypotheses": "The cycle count p is at least five and the common cycle length L is at least three. The finite oriented DDM base comes with its specified labeling.",
+          "reviewer": "site-review-pdwhmNnIo8ffwkAFmmIqdC5o2azIcZ3VTaZUIf1ebTg",
+          "scope": "Exact classification of the slice p ≥ 5 and s = 4. The minimum ranges over all finite labeled oriented DDM bases.",
+          "source_statement": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, p. 4, Question 1.10."
+        },
+        "dependencies": "arXiv:2611.10196v1, Definitions 1.1–1.2 and 1.4–1.5, equation (1), Theorem 1.7 and Question 1.10. The proof calls the pinned TrureTuring classification.",
+        "domains": "Natural cycle counts, cycle lengths and base orders. The base vertex type is finite with asymmetric adjacency. Labels and weights take integer values.",
+        "evidence": {
+          "audit_sha256": "d2feb2824473e905a9031a77c0c3441faef20830b82b7308ea8848602157c09b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "716894ecca2c3e8db69345a5a802e58bab428ee8f255612f64c1f3a89bbe35cf"
+        },
+        "nonvacuity": "The upstream graph construction attains the length on an edgeless base of order four or seven for every cycle count in scope.",
+        "preparer": "site-publication-6360ae5d5afaea02fdb2a9f2174e07596dd38af9",
+        "reviewer": "site-review-pdwhmNnIo8ffwkAFmmIqdC5o2azIcZ3VTaZUIf1ebTg",
+        "source_sha256": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69",
+        "target_digest": "9b872b45251ed3701ed3e678fb68911be67fd659e2dfd44bdb17c94fd1521216"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "6360ae5d5afaea02fdb2a9f2174e07596dd38af9",
         "sha256": "8e1e27d1f5d8eeda7b0cb3811fc5891225676a50458487b0ce3fc51a92fa9b69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b872b45251ed3701ed3e678fb68911be67fd659e2dfd44bdb17c94fd1521216"
     }
   }
